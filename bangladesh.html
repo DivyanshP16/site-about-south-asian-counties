@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangladesh</title>
+    <link rel="stylesheet" href="countries.css">
+</head>
+<body>
+
+<header>
+    <h1>BANGLADESH</h1>
+</header>
+
+<div class="container">
+
+    <div class="images">
+        <img src="images/bangladesh-flag.png">
+        <img src="images/bangladesh-map.png">
+    </div>
+
+    <div class="details">
+        <p><b>Capital:</b> Dhaka</p>
+        <p><b>Leader:</b> Sheikh Hasina</p>
+    </div>
+
+    <a class="btn" href="bangladesh-tourist.html">Tourist Spots</a>
+    <br>
+    <a class="btn" href="main.html">Back</a>
+
+</div>
+<section class="media-section">
+    <h2>Experience Bangladesh's Beauty & Anthem</h2>
+    
+    <div class="media-container">
+        <div class="media-item">
+            <h3>Beauty of Bangladesh</h3>
+            <iframe width="100%" height="250" src="https://www.youtube.com/embed/CMCY2zWgYS0" title="Beauty of Bangladesh" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        
+        <div class="media-item">
+            <h3>National Anthem</h3>
+            <audio controls>
+                <source src="audio/bangladesh-anthem.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </div>
+</section>
+<section class="more-details">
+    <h2>About Bangladesh</h2>
+    <p>
+        Bangladesh is a river-rich country known for its culture
+        and historical heritage.
+    </p>
+
+    <div class="info">
+        <div class="box">
+            <h3>Geography</h3>
+            <p>
+                Bangladesh has rivers, fertile plains, and coastal areas.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>Culture</h3>
+            <p>
+                The country has vibrant music, art, and festivals.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>Language</h3>
+            <p>
+                Bengali is the official language of Bangladesh.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>Economy</h3>
+            <p>
+                Economy includes agriculture, garments, and exports.
+            </p>
+        </div>
+    </div>
+</section>
+
+<script>
+    function setCookie(name, value, days = 365) {
+        const date = new Date();
+        date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+        document.cookie = `${name}=${value};expires=${date.toUTCString()};path=/`;
+    }
+    
+    function getCookie(name) {
+        const nameEQ = `${name}=`;
+        const cookies = document.cookie.split(';');
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+            if (cookie.startsWith(nameEQ)) return cookie.substring(nameEQ.length);
+        }
+        return null;
+    }
+    
+    const visits = getCookie('visitCount') || 0;
+    setCookie('visitCount', parseInt(visits) + 1);
+    setCookie('lastVisit', new Date().toISOString().split('T')[0]);
+</script>
+
+</body>
+</html>

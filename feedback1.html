@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback | South Asian Countries</title>
+    <link rel="stylesheet" href="feedback.css">
+</head>
+<body>
+
+<header class="site-header">
+    <a href="index.html" class="nav-btn">Home</a>
+    <h1>Feedback / Contact Us</h1>
+</header>
+
+<main>
+    <div class="feedback-wrapper">
+        <h2>We Value Your Feedback</h2>
+        <p class="subtitle">
+            Share your thoughts, suggestions, or issues with us.
+        </p>
+
+        <form id="feedbackForm" class="feedback-form" action="index.html" novalidate>
+            <div class="field">
+                <input type="text" id="fullName" name="fullName" placeholder="Full Name" required>
+                <small class="error" id="nameError"></small>
+            </div>
+            <div class="field">
+                <input type="email" id="femail" name="femail" placeholder="Email Address" required>
+                <small class="error" id="emailError"></small>
+            </div>
+
+            <div class="field">
+                <select id="country" name="country" required>
+                    <option value="">Select Country of Interest</option>
+                    <option>India</option>
+                    <option>Nepal</option>
+                    <option>Bhutan</option>
+                    <option>Bangladesh</option>
+                    <option>Sri Lanka</option>
+                </select>
+                <small class="error" id="countryError"></small>
+            </div>
+
+            <div class="field">
+                <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+                <small class="error" id="messageError"></small>
+            </div>
+
+            <button type="submit">Submit Feedback</button>
+        </form>
+    </div>
+</main>
+
+<footer>
+    © 2026 All About South Asian Countries
+</footer>
+
+<script>
+    const fbForm = document.getElementById('feedbackForm');
+    fbForm.addEventListener('submit', function(e) {
+        let valid = true;
+        document.querySelectorAll('.error').forEach(el => el.textContent = '');
+        const name = fbForm.fullName.value.trim();
+        const email = fbForm.femail.value.trim();
+        const country = fbForm.country.value;
+        const message = fbForm.message.value.trim();
+
+        if (!name) {
+            document.getElementById('nameError').textContent = 'Name is required.';
+            valid = false;
+        }
+        if(!email){
+            document.getElementById("emailError").textContent = 'Email is required.';
+        }
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            document.getElementById('emailError').textContent = 'Enter a valid email.';
+            valid = false;
+        }
+        if (!country) {
+            document.getElementById('countryError').textContent = 'Please select a country.';
+            valid = false;
+        }
+        if (!message) {
+            document.getElementById('messageError').textContent = 'Message cannot be empty.';
+            valid = false;
+        }
+
+        if (!valid) e.preventDefault();
+    });
+</script>
+</body>
+</html>

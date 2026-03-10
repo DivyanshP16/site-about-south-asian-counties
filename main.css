@@ -1,0 +1,197 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+body {
+    background: linear-gradient(135deg, #1c1c1c 0%, #2d2d2d 25%, #1a2a3a 50%, #2b2b2b 75%, #1c1c1c 100%);
+    background-size: 400% 400%;
+    color: #ffd700;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    animation: gradientShift 15s ease infinite;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(218, 165, 32, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(218, 165, 32, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 40px;
+    background: rgba(0, 0, 0, 0.7);
+    border-bottom: 3px solid #daa520;
+    box-shadow: 0 8px 32px rgba(218, 165, 32, 0.2);
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+header h1 {
+    flex-grow: 1;
+    text-align: center;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+.left-buttons,
+.right-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.countries {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 50px 20px;
+    flex-grow: 1;
+}
+
+.country {
+    width: 90%;
+    max-width: 700px;
+    text-decoration: none;
+    color: #ffd700;
+    border: 2.5px solid #daa520;
+    border-radius: 15px;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+
+
+.country::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #daa520, transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.country:hover::before {
+    opacity: 1;
+}
+
+.country span {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.country img {
+    max-width: 180px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.country:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(218, 165, 32, 0.3);
+    border-color: #ffd700;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.btn {
+    color: #ffd700;
+    border: 2.5px solid #daa520;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 0.9rem;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: #daa520;
+    z-index: -1;
+    transition: left 0.3s ease;
+    border-radius: 6px;
+}
+
+.btn:hover {
+    color: #1a1a1a;
+    box-shadow: 0 0 25px rgba(218, 165, 32, 0.5);
+    transform: translateY(-3px);
+}
+
+.btn:hover::before {
+    left: 0;
+}
+
+.container,
+.country,
+.spot,
+.box {
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 16px;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 20px;
+    }
+    
+    header h1 {
+        font-size: 1.6rem;
+    }
+    
+    .country {
+        max-width: 100%;
+        padding: 25px;
+    }
+}
+

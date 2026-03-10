@@ -1,0 +1,188 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #ffd700;
+    background: linear-gradient(135deg, #1c1c1c 0%, #2d2d2d 25%, #1a2a3a 50%, #2b2b2b 75%, #1c1c1c 100%);
+    background-size: 400% 400%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    animation: gradientShift 15s ease infinite;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(218, 165, 32, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(218, 165, 32, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 40px;
+    background: rgba(0, 0, 0, 0.6);
+    border-bottom: 3px solid #daa520;
+    box-shadow: 0 8px 32px rgba(218, 165, 32, 0.2);
+    animation: slideDown 0.5s ease-out;
+}
+
+h1 {
+    font-size: 2.5rem;
+    text-align: center;
+    flex-grow: 1;
+    letter-spacing: 2px;
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.4), 2px 2px 4px rgba(0, 0, 0, 0.8);
+    font-weight: 700;
+}
+
+.hero {
+    flex-grow: 1;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+}
+
+.hero img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.85) contrast(1.15) saturate(1.1);
+    transition: filter 0.4s ease, transform 0.4s ease;
+    animation: fadeIn 0.8s ease-in 0.2s both;
+    z-index: 1;
+}
+
+.hero:hover img {
+    filter: brightness(1) contrast(1.15) saturate(1.1);
+    transform: scale(1.02);
+}
+
+.btn {
+    border: 2.5px solid #daa520;
+    padding: 12px 28px;
+    color: #ffd700;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    font-size: 0.9rem;
+    display: inline-block;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: #daa520;
+    z-index: -1;
+    transition: left 0.3s ease;
+    border-radius: 6px;
+}
+
+.btn:hover {
+    color: #1a1a1a;
+    box-shadow: 0 0 25px rgba(218, 165, 32, 0.5);
+    transform: translateY(-3px);
+}
+
+.btn:hover::before {
+    left: 0;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: rgba(0, 0, 0, 0.7);
+    border-top: 2px solid #daa520;
+    margin-top: auto;
+    animation: slideDown 0.6s ease-out 0.3s both;
+}
+
+.learn {
+    position: relative;
+    z-index: 2;
+    width: 85%;
+    max-width: 680px;
+    padding: 28px 30px;
+    color: #ffd700;
+    background: rgba(0, 0, 0, 0.88);
+    border-radius: 14px;
+    border: 2px solid #daa520;
+    box-shadow: 0 0 40px rgba(218, 165, 32, 0.35);
+    text-align: left;
+    animation: slideUp 0.6s ease-out;
+}
+
+.learn h2 {
+    margin: 0 0 14px 0;
+    color: #ffd700;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+}
+
+.learn p {
+    margin: 10px 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #daa520;
+}
+
+.learn ul {
+    margin: 12px 0 12px 22px;
+    padding: 0;
+    list-style-position: inside;
+}
+
+.learn ul li {
+    margin-bottom: 8px;
+    color: #daa520;
+}
+
+
+.container,
+.country,
+.spot,
+.box {
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 16px;
+}

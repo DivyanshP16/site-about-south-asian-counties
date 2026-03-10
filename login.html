@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="box">
+    <h2>LOGIN</h2>
+
+    <form id="loginForm" action="main.html">
+        <input type="text" id="username" name="username" placeholder="Username" required>
+        <input type="password" id="password" name="password" placeholder="Password" required>
+
+        <button type="submit" class="btn">Sign In</button>
+    </form>
+
+    <a class="btn link" href="signup.html">Sign Up</a>
+    <a class="btn link" href="index.html">Home</a>
+</div>
+
+<script>
+    
+    function getCookie(name) {
+        const nameEQ = name + "=";
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.indexOf(nameEQ) === 0) {
+                return decodeURIComponent(cookie.substring(nameEQ.length));
+            }
+        }
+        return null;
+    }
+
+    
+    function setCookie(name, value, days = 30) {
+        const date = new Date();
+        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+        const expires = "expires=" + date.toUTCString();
+        document.cookie = name + "=" + encodeURIComponent(value) + ";" + expires + ";path=/";
+    }
+
+    
+    function deleteCookie(name) {
+        setCookie(name, '', -1);
+    }
+
+   
+    window.addEventListener('DOMContentLoaded', function() {
+        const savedUsername = getCookie('loginUsername');
+        const savedPassword = getCookie('loginPassword');
+
+        if (savedUsername) {
+            document.getElementById('username').value = savedUsername;
+        }
+        if (savedPassword) {
+            document.getElementById('password').value = savedPassword;
+        }
+    });
+
+    
+    const loginForm = document.getElementById('loginForm');
+    loginForm.addEventListener('submit', function(e) {
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+
+        setCookie('loginUsername', username, 30);
+        setCookie('loginPassword', password, 30);
+    });
+</script>
+
+</body>
+</html>

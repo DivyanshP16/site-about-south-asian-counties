@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India</title>
+    <link rel="stylesheet" href="countries.css">
+</head>
+<body>
+
+<header>
+    <h1>INDIA</h1>
+</header>
+
+<div class="container">
+
+    <div class="images">
+        <img src="images/india-flag.png" alt="India Flag">
+        <img src="images/india-map.jpg" alt="India Map">
+    </div>
+
+    <div class="details">
+        <p><b>Capital:</b> New Delhi</p>
+        <p><b>Leader:</b> Narendra Modi</p>
+    </div>
+
+    <a class="btn" href="india-tourist.html">Tourist Spots</a>
+    <br>
+    <a class="btn" href="main.html">Back</a>
+
+</div>
+    <!-- MEDIA SECTION -->
+    <section class="media-section">
+        <h2>Experience India's Beauty & Anthem</h2>
+        
+        <div class="media-container">
+            <div class="media-item">
+                <h3>Beauty of India</h3>
+                <iframe width="100%" height="250" src="https://www.youtube.com/embed/35npVaFGHMY" title="Beauty of India" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            
+            <div class="media-item">
+                <h3>National Anthem</h3>
+                <audio controls>
+                    <source src="audio/india-anthem.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+        </div>
+    </section>
+<section class="more-details">
+
+    <h2>About India</h2>
+
+    <p>
+        India is a country located in South Asia and is known for its rich cultural
+        heritage, historical monuments, and diverse geography.
+    </p>
+
+    <div class="info">
+        <div class="box">
+            <h3>Geography</h3>
+            <p>
+                India has diverse landscapes including the Himalayan mountains,
+                plains, deserts, and coastal regions.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>Culture</h3>
+            <p>
+                India is famous for its traditions, festivals, classical dances,
+                music, and ancient civilizations.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>Languages</h3>
+            <p>
+                India has multiple languages. Hindi and English are widely used
+                for official purposes.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>Economy</h3>
+            <p>
+                India has a mixed economy with agriculture, industry,
+                and a rapidly growing technology sector.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+<script>
+    function setCookie(name, value, days = 365) {
+        const date = new Date();
+        date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+        document.cookie = `${name}=${value};expires=${date.toUTCString()};path=/`;
+    }
+    
+    function getCookie(name) {
+        const nameEQ = `${name}=`;
+        const cookies = document.cookie.split(';');
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+            if (cookie.startsWith(nameEQ)) return cookie.substring(nameEQ.length);
+        }
+        return null;
+    }
+    
+    const visits = getCookie('visitCount') || 0;
+    setCookie('visitCount', parseInt(visits) + 1);
+    setCookie('lastVisit', new Date().toISOString().split('T')[0]);
+</script>
